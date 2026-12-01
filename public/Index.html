@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cortex</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; background: #111; color: #eee; }
+    #chat { border: 1px solid #333; padding: 16px; height: 360px; overflow-y: auto; margin-bottom: 12px; border-radius: 8px; }
+    .msg { margin-bottom: 12px; line-height: 1.4; }
+    form { display: flex; gap: 8px; }
+    input { flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #222; color: #fff; }
+    button { padding: 10px 16px; border-radius: 6px; border: none; background: #2ea043; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Cortex</h1>
+  <div id="chat"></div>
+  <form id="form">
+    <input id="input" type="text" placeholder="Ask Cortex anything..." required />
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+    const chat = document.getElementById("chat");
+
+    function addMessage(sender, text) {
+      const div = document.createElement("div");
+      div.className = "msg";
+      div.innerHTML = `<strong>${sender}:</strong> ${text}`;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+      addMessage("You", message);
+      input.value = "";
+
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+      const data = await res.json();
+      addMessage("Cortex", data.reply || data.error);
+    });
+  </script>
+</body>
+</html>
