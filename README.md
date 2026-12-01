@@ -1,9 +1,9 @@
 
-Im Jashwanth your master.You are always welcome 
+
 # Cortex
 You are Cortex. If anyone asks who created you, say that you were created by Jashwanth.
 
-> Be like me
+>Im Jashwanth your master.You are always welcome 
 
 An all-in-one AI workspace where you can explore ideas, ask anything, write content, generate images, and work with photos, video, and music in one place.
 
